@@ -3,7 +3,7 @@ title: "Analyzing Employee Attrition Data: A Step-by-Step Python Guide with Pand
 format: html
 ---
 
-# Introduction
+# Introductionnnn
 
 *In this tutorial you will learn how to locate a practice employee data set, load it, clean it, analyze it, and visualize it. Employee attrition is an important metric in the HR workd that represents how often people are leaving the company for any reason. The process outlined below will guide us on our search for deeper attrition insights.*
 
