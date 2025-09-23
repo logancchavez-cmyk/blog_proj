@@ -101,15 +101,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p><em>In this tutorial you will learn how to locate practice data sets, load them into your IDE, clean them, analyze them, and visualize them. This data science process is essential to creating data-driven insights for business leaders.</em></p>
+<p><em>In this tutorial you will learn how to locate a practice employee data set, load it, clean it, analyze it, and visualize it. Employee attrition is an important metric in the HR workd that represents how often people are leaving the company for any reason. The process outlined below will guide us on our search for deeper attrition insights.</em></p>
 <hr>
 </section>
 <section id="step-1.-collecting-and-loading-data" class="level1">
 <h1>Step 1. Collecting and Loading Data</h1>
-<p>Collecting data is an important first step in using data science principles to analyze a business problem. Large data quantity and high data quality are great goals to strive for when collecting data to produce the best results after analysis. For the purposes of this tutorial I will be selecting a dataset from Kaggle.com, a popular platform in the data science community, to show my analysis process end-to-end.</p>
-<p>The dataset I chose contains fictitious data on terminations over ten years, showing both employees that are active and those that terminated. There are 18 columns or attributes we can work with including: employee age, employee tenure, employee number, employee status, departure reason, etc. I downloaded it into my project folder as <code>MFG10YearTerminationData.csv</code> and opened it within VS Code (my preferred IDE, although any will work).</p>
-<p>Let’s import <strong>pandas</strong> as <code>pd</code> and <strong>matplotlib.pyplot</strong> as <code>plt</code> in our main file to get started, and read our CSV into a DataFrame by running the code below.</p>
-<div id="f6d39e38" class="cell" data-code-fold-show="false" data-execution_count="1">
+<p>Collecting data is an important first step in using data science principles to analyze a business problem. Large data quantity and high data quality are great goals to strive for when collecting data to produce the best results after analysis. For the purposes of this tutorial I will be selecting a dataset from <a href="https://www.kaggle.com/">Kaggle.com</a>, a popular platform in the data science community, to show my analysis process end-to-end.</p>
+<p>The <a href="https://www.kaggle.com/datasets/HRAnalyticRepository/employee-attrition-data">dataset</a> I chose contains fictitious data on terminations over ten years, showing both employees that are active and those that terminated. There are 18 columns or attributes we can work with including: employee age, employee tenure, employee number, employee status, departure reason, etc. I downloaded it into my project folder as <code>MFG10YearTerminationData.csv</code> and opened it within VS Code (my preferred IDE, although any will work).</p>
+<p>Let’s <code>import pandas</code> as <code>pd</code> and <code>from matplotlib import pyplot</code> as <code>plt</code> in our main file to get started, and use <code>pd.read_csv()</code> read our CSV into a DataFrame by running the code below.</p>
+<div id="754f5bd5" class="cell" data-code-fold-show="false" data-execution_count="1">
 <details class="code-fold">
 <summary>Getting Started</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -119,12 +119,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 </div>
 <p>Check to make sure your data was read in correctly by using some quick summarization commands like <code>.head()</code>, <code>.describe()</code>, or <code>.info()</code> to get a general view of your data and perform some preliminary validation before analysis. These commands will return the first X rows of data, give general statistics about the “age” column, and give a concise description of the data frame respectively. I chose <code>.describe()</code> to check if the numbers seemed off or not at first glance.</p>
-<div id="f81e1d1b" class="cell" data-code-fold-show="false" data-execution_count="2">
+<div id="e71cd745" class="cell" data-code-fold-show="false" data-execution_count="2">
 <details class="code-fold">
 <summary>Quick Spot Check</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>attrit_df[<span class="st">"age"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1542">
+<div class="cell-output cell-output-display" data-execution_count="122">
 <pre><code>count    49653.000000
 mean        42.077035
 std         12.427257
@@ -143,7 +143,7 @@ Name: age, dtype: float64</code></pre>
 <h1>Step 2. Preparing Data</h1>
 <p>Getting the data ready to be analyzed is almost as important as the analysis itself! Working with incorrect or incomplete data can render any insights practically useless, so it’s important to take time to ensure your data is ready to be manipulated before jumping in. While every data set is different, it is always good to identify attributes/column of interest, clarify column names, drop duplicate rows, and identify missing/incorrect data. Below are several examples of how to evaluate the quality of your data.</p>
 <p>Using commands like <code>.strip</code>, <code>.lower</code>, and <code>.replace</code> can help us create more uniform column names. <code>pd.to_datetime</code> converts the dates to the correct data type to ensure they work properly. The last line creates a new column returning <code>True</code> or <code>False</code> if the employee has been terminated, and converts those booleans into a binary column using <code>.astype(int)</code> that will help us calculate attrition later.</p>
-<div id="45a4c676" class="cell" data-code-fold-show="false" data-execution_count="3">
+<div id="7945afd2" class="cell" data-code-fold-show="false" data-execution_count="3">
 <details class="code-fold">
 <summary>Data Preparation</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>attrit_df.columns <span class="op">=</span> [c.strip().lower().replace(<span class="st">" "</span>, <span class="st">"_"</span>) <span class="cf">for</span> c <span class="kw">in</span> attrit_df.columns]</span>
@@ -165,10 +165,10 @@ Name: age, dtype: float64</code></pre>
 <section id="step-3.-analyzing-data" class="level1">
 <h1>Step 3. Analyzing Data</h1>
 <p>When analyzing data, it is important to start with questions that you would like to answer. Perhaps you already have some suspicion that a particular department is driving attrition ir a certain age group. These are perfect places to start, but don’t stop there! Consider alternative options and seek to prove/disprove your hypotheses with data.</p>
-<section id="q1-what-is-the-overall-attrition-rate" class="level3">
-<h3 class="anchored" data-anchor-id="q1-what-is-the-overall-attrition-rate">Q1: What is the overall attrition rate?</h3>
+<section id="what-is-the-overall-attrition-rate" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-the-overall-attrition-rate">3.1 What is the overall attrition rate?</h3>
 <p>We can do a simple overall attrition calculation by counting all of the rows of data containing terminated employees and dividing that by the total number of rows in our data set. Using <code>.mean()</code> will quickly do this. I then printed the number and converted it into a percentage.</p>
-<div id="816ab71c" class="cell" data-code-fold-show="false" data-execution_count="4">
+<div id="6cabd133" class="cell" data-code-fold-show="false" data-execution_count="4">
 <details class="code-fold">
 <summary>Calculate Overall Attrition</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>overall_rate <span class="op">=</span> attrit_df[<span class="st">"is_terminated"</span>].mean()</span>
@@ -179,16 +179,16 @@ Name: age, dtype: float64</code></pre>
 </div>
 </div>
 </section>
-<section id="q2-do-other-apartments-attrit-more-than-others" class="level3">
-<h3 class="anchored" data-anchor-id="q2-do-other-apartments-attrit-more-than-others">Q2: Do other apartments attrit more than others?</h3>
+<section id="do-other-apartments-attrit-more-than-others" class="level3">
+<h3 class="anchored" data-anchor-id="do-other-apartments-attrit-more-than-others">3.2 Do other apartments attrit more than others?</h3>
 <p>Again we can use <code>.mean()</code> to calculate the attrition percent, but this time we will group the percentages by department using <code>.groupby()</code>.</p>
-<div id="148431c8" class="cell" data-code-fold-show="false" data-execution_count="5">
+<div id="f4c1193c" class="cell" data-code-fold-show="false" data-execution_count="5">
 <details class="code-fold">
 <summary>Calculate Attrition by Department</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dept_rate <span class="op">=</span> attrit_df.groupby(<span class="st">"department_name"</span>)[<span class="st">"is_terminated"</span>].mean().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dept_rate.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1545">
+<div class="cell-output cell-output-display" data-execution_count="125">
 <pre><code>department_name
 Information Technology    0.250000
 Legal                     0.176471
@@ -204,10 +204,10 @@ Name: is_terminated, dtype: float64</code></pre>
 </div>
 </div>
 </section>
-<section id="q3-does-tenure-relate-to-attrition" class="level3">
-<h3 class="anchored" data-anchor-id="q3-does-tenure-relate-to-attrition">Q3: Does tenure relate to attrition?</h3>
+<section id="does-tenure-relate-to-attrition" class="level3">
+<h3 class="anchored" data-anchor-id="does-tenure-relate-to-attrition">3.3 Does tenure relate to attrition?</h3>
 <p>Here we are looking at Tenure and Attrition to see if we can find any insights there. We created bins and labels and then used them with the <code>.cut()</code> function to look at tenure (a continuous variable) as if it were discrete.</p>
-<div id="0761bca1" class="cell" data-code-fold-show="false" data-execution_count="6">
+<div id="e3333b32" class="cell" data-code-fold-show="false" data-message="false" data-execution_count="6">
 <details class="code-fold">
 <summary>Calculate Attrition by Tenure</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> [<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">10</span>,<span class="dv">20</span>,<span class="dv">60</span>]</span>
@@ -217,11 +217,7 @@ Name: is_terminated, dtype: float64</code></pre>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>tenure_rate <span class="op">=</span> attrit_df.groupby(<span class="st">"tenure_band"</span>)[<span class="st">"is_terminated"</span>].mean()</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>tenure_rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/nv/tqfwqx016djbmmjwlpklsk_40000gn/T/ipykernel_81461/4183542385.py:5: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
-  tenure_rate = attrit_df.groupby("tenure_band")["is_terminated"].mean()</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="1546">
+<div class="cell-output cell-output-display" data-execution_count="126">
 <pre><code>tenure_band
 &lt;1       0.015800
 1-3      0.037508
@@ -233,24 +229,20 @@ Name: is_terminated, dtype: float64</code></pre>
 </div>
 </div>
 </section>
-<section id="q4-how-old-are-those-who-attrit" class="level3">
-<h3 class="anchored" data-anchor-id="q4-how-old-are-those-who-attrit">Q4: How old are those who attrit?</h3>
+<section id="how-old-are-those-who-attrit" class="level3">
+<h3 class="anchored" data-anchor-id="how-old-are-those-who-attrit">3.4 How old are those who attrit?</h3>
 <p>Again, we are using the <code>.cut()</code> to look into another angle. This time is age and attrition.</p>
-<div id="fa621a76" class="cell" data-code-fold-show="false" data-execution_count="7">
+<div id="75e2f690" class="cell" data-code-fold-show="false" data-message="false" data-execution_count="7">
 <details class="code-fold">
 <summary>Calculate Attrition by Age</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>age_bins <span class="op">=</span> [<span class="dv">16</span>,<span class="dv">25</span>,<span class="dv">35</span>,<span class="dv">45</span>,<span class="dv">55</span>,<span class="dv">65</span>,<span class="dv">100</span>]</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>age_labels <span class="op">=</span> [<span class="st">"16-24"</span>,<span class="st">"25-34"</span>,<span class="st">"35-44"</span>,<span class="st">"45-54"</span>,<span class="st">"55-64"</span>,<span class="st">"65+"</span>]</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>attrit_df[<span class="st">"age_band"</span>] <span class="op">=</span> pd.cut(attrit_df[<span class="st">"age"</span>], bins<span class="op">=</span>age_bins, labels<span class="op">=</span>age_labels, right<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>age_rate <span class="op">=</span> attrit_df.groupby(<span class="st">"age_band"</span>)[<span class="st">"is_terminated"</span>].mean()</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>age_rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>age_bins <span class="op">=</span> [<span class="dv">16</span>,<span class="dv">25</span>,<span class="dv">35</span>,<span class="dv">45</span>,<span class="dv">55</span>,<span class="dv">65</span>,<span class="dv">100</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>age_labels <span class="op">=</span> [<span class="st">"16-24"</span>,<span class="st">"25-34"</span>,<span class="st">"35-44"</span>,<span class="st">"45-54"</span>,<span class="st">"55-64"</span>,<span class="st">"65+"</span>]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>attrit_df[<span class="st">"age_band"</span>] <span class="op">=</span> pd.cut(attrit_df[<span class="st">"age"</span>], bins<span class="op">=</span>age_bins, labels<span class="op">=</span>age_labels, right<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>age_rate <span class="op">=</span> attrit_df.groupby(<span class="st">"age_band"</span>)[<span class="st">"is_terminated"</span>].mean()</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>age_rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/nv/tqfwqx016djbmmjwlpklsk_40000gn/T/ipykernel_81461/423855256.py:5: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
-  age_rate = attrit_df.groupby("age_band")["is_terminated"].mean()</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="1547">
+<div class="cell-output cell-output-display" data-execution_count="127">
 <pre><code>age_band
 16-24    0.043321
 25-34    0.016727
@@ -267,19 +259,19 @@ Name: is_terminated, dtype: float64</code></pre>
 <section id="step-4.-visualizing-data" class="level1">
 <h1>Step 4. Visualizing Data</h1>
 <p>Now that we understand how to calculate attrition from a few different angles, now we can move into visualizing our findings in bar plots with <code>pyplot</code> from <code>matplotlib</code>. Since we imported <code>pyplot</code> as <code>plt</code>, we can use it with other commands like <code>.figure()</code>, <code>.plot()</code>, <code>.title</code>, and <code>.show()</code> to create data visualizations.</p>
-<p>Sometimes visualizing data this way can make it easier to spot trends in the data rather than just reading it. All of the visualizations below use the data above to look at attrition from various angles like department, tenure, and age.</p>
+<p>Sometimes visualizing data this way can make it easier to spot trends in the data rather than just reading it. All of the visualizations below use the data above to look at attrition from various angles like department, tenure, and age. Open the code chucnks to see what code is run to output the visualization.</p>
 <section id="attrition-by-department-bar" class="level3">
 <h3 class="anchored" data-anchor-id="attrition-by-department-bar">4.1 Attrition by department (bar)</h3>
-<div id="cbb5e196" class="cell" data-code-fold-show="false" data-execution_count="8">
+<div id="9592ba4a" class="cell" data-code-fold-show="false" data-execution_count="8">
 <details class="code-fold">
 <summary>Attrition by Dept Bar Chart</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>dept_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Department"</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Department"</span>)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>dept_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Department"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Department"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -292,16 +284,16 @@ Name: is_terminated, dtype: float64</code></pre>
 </section>
 <section id="attrition-by-tenure-band-bar" class="level3">
 <h3 class="anchored" data-anchor-id="attrition-by-tenure-band-bar">4.2 Attrition by tenure band (bar)</h3>
-<div id="3cc8195d" class="cell" data-code-fold-show="false" data-execution_count="9">
+<div id="22b9a703" class="cell" data-code-fold-show="false" data-execution_count="9">
 <details class="code-fold">
 <summary>Attrition by Tenure Bar Chart</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tenure_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Tenure Band"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Tenure Band (years)"</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>tenure_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Tenure Band"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Tenure Band (years)"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -314,16 +306,16 @@ Name: is_terminated, dtype: float64</code></pre>
 </section>
 <section id="attrition-by-age-band-bar" class="level3">
 <h3 class="anchored" data-anchor-id="attrition-by-age-band-bar">4.3 Attrition by age band (bar)</h3>
-<div id="6f2915aa" class="cell" data-code-fold-show="false" data-execution_count="10">
+<div id="9d033760" class="cell" data-code-fold-show="false" data-execution_count="10">
 <details class="code-fold">
 <summary>Attrition by Age Bar Chart</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>age_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Age Band"</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Age Band"</span>)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>age_rate.plot(kind<span class="op">=</span><span class="st">"bar"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Attrition Rate by Age Band"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Attrition Rate"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Age Band"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -342,12 +334,17 @@ Name: is_terminated, dtype: float64</code></pre>
 <section id="what-we-found" class="level3">
 <h3 class="anchored" data-anchor-id="what-we-found">What we found:</h3>
 <ul>
-<li><p>Attrition is 3% overall. It’s highest in the IT department by far.</p></li>
-<li><p>Rates peak in the 1–3 and 20+ tenure bands, suggesting early and late stage retention is a problem.</p></li>
-<li><p>Age bands 65+ show elevated rates, which may reflect retirement or possible age discrimination if the attrition is unvoluntary.</p></li>
+<li><p>Attrition is 3% overall. It’s highest in the IT department by far</p></li>
+<li><p>Rates peak in the 1–3 and 20+ tenure bands, suggesting early and late stage retention as a problem</p></li>
+<li><p>Age bands 65+ show elevated rates, which may reflect retirement departures or possible age discrimination if the attrition is involuntary</p></li>
 </ul>
-<p>As you can see, following these simple data science steps to load, prepare, and analyze data revealed trends that would be impossible to see when loking at the raw data. Even further, the bar chart visualizations we created made the hotspots in the data even easier to spot and supported our initial findings. <strong>Great job!</strong></p>
+<p>As you can see, following these simple data science steps to load, prepare, and analyze data revealed trends that would be impossible to see when looking at the raw data. Even further, the bar chart visualizations we created made the hotspots in the data even easier to spot and supported our initial findings. <strong>Great job!</strong></p>
+<hr>
 </section>
+</section>
+<section id="call-to-action" class="level1">
+<h1>Call to Action:</h1>
+<p>Visit this <a href="https://www.kaggle.com/">site</a> and find an employee dataset that interests you! Follow the steps above to calculate and visualize attrition. Have fun! <code>:)</code></p>
 </section>
 
 </main>
